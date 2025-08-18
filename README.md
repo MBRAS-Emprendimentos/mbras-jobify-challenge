@@ -1,90 +1,174 @@
-# Jobify: Desafio - Painel de Vagas de Emprego
+# Jobify
 
-**Objetivo:** Construir um aplicativo de listagem de vagas onde os usuários possam navegar pelas oportunidades, filtrar por categoria e visualizar detalhes.
+Projeto de busca de vagas remotas; Next.js + TailwindCSS + shadcn/ui + Supabase. O Jobify consome a API pública (Remotive) via uma API interna e permite buscar vagas, ver detalhes e salvar favoritos com autenticação.
 
-## Requisitos
+Design (Figma): https://www.figma.com/design/UfEFh3fdYKk0xKFtVgHc5W/Jobify---Prototipo?node-id=0-1&m=dev&t=MznyKQ9SSwXzTvxz-1 <br>
+Demo (Vercel): https://jobify-challenge.vercel.app/
 
-1. **Stack:**
+## 💡 Ideia do Projeto
 
-   - Next.js (React, TypeScript)
-   - **ShadCN** e **TailwindCSS** (Recomendado para UI, pois são usados na empresa)
+O objetivo é oferecer uma interface simples e rápida para quem busca vagas remotas. Funcionalidades principais:
 
-2. **Funcionalidades:**
+- Buscar vagas por pesquisa e filtrar por categoria.
+- Listagem paginada de vagas (frontend consome `/api/jobs` que wrapa a API Remotive).
+- Página de detalhes de cada vaga.
+- Favoritar vagas; vagas salvas por usuário ficam persistidas no Supabase.
+- Autenticação com Supabase (login / logout).
 
-   - **Página de Listagem de Vagas:** Buscar e exibir uma lista de vagas de emprego a partir de uma API.
-   - **Página de Detalhes da Vaga:** Ao clicar em uma vaga, o usuário deve ser redirecionado para uma página com mais informações.
-   - **Filtro por Categoria:** Permitir a filtragem de vagas por categoria (ex: Frontend, Backend, Full Stack).
-   - **Design Responsivo:** Deve funcionar bem tanto em dispositivos móveis quanto em desktops.
-   - **Favoritos:** Desenvolva uma funcionalidade para que os usuários possam "favoritar" vagas. Essas vagas favoritas devem ser armazenadas em um banco de dados e persistir mesmo após o usuário atualizar a página ou fechar o navegador.
+## 🛠️ Tecnologias Utilizadas
 
-3. **Integração com API:**
+**Front-end:**
 
-- Utilizar a **[API do Remotive](https://remotive.io/api-documentation)** (API pública de listagem de empregos). No entanto, é obrigatório que você crie sua própria API de backend para consumir os dados do Remotive e, então, o seu frontend consuma essa API intermediária. Isso simula um ambiente de produção real e permite avaliar suas habilidades em construir um backend.
+- Next.js (App Router)
+- TypeScript
+- TailwindCSS + shadcn/ui
+- Lucide icons
 
-4.**Banco de dados:**
+**Back-end / Infra:**
 
-- **Banco Relacional Preferido:** **Supabase** (Banco PostgreSQL gratuito + autenticação)
-- **Banco NoSQL (Alternativa):** **Firebase Firestore** (Banco NoSQL gratuito)
-- O usuário deve conseguir visualizar suas vagas salvas mesmo após atualizar a página.
-- **Preferência:** Embora ambos os bancos (relacional e NoSQL) sejam válidos, **bancos relacionais** são preferenciais para este desafio, pois se alinham mais com a estrutura que usamos na empresa.
+- Supabase
+- API interna (`/api/jobs`)
 
-**Desafio Adicional (Opcional):**
+---
 
-- **Utilizar Docker** para subir **tudo junto**. Crie um **Docker Compose** para subir o site, a API e o banco de dados. Recomendamos uma estrutura de pastas como:
+## 🧑‍💻 Sobre o Desenvolvimento
+
+Realizei o desenvolvimento da aplicação inteira em Next.js: componentes principais, integrações com Supabase e rotas de API que consomem Remotive. O projeto foca em experiência de busca, filtros e persistência de favoritos por usuário.<br>
+Este projeto também foi criado como exercício/prático para consolidar e treinar o uso das ferramentas: Next.js, Supabase, TailwindCSS e shadcn/ui.
+
+## 🚀 Como Executar Localmente
+
+### Pré-requisitos
+
+- Node >= 18
+- npm ou pnpm/yarn
+- Git
+- Conta Supabase (recomendado: Supabase Cloud) ou Supabase CLI + Docker para dev local (opcional)
+
+### 1 — Clone o repositório
 
 ```bash
-      .
-      ├── frontend
-      │   ├── public
-      ├── backend
-      │   ├── src
-      └── database
-         └── migrations
+git clone <seu-repo-url>
+cd <seu-repo>
 ```
 
-Você pode organizar da maneira que preferir, desde que mantenha tudo no mesmo repositório. Se decidir usar um banco local, o desafio será maior, pois você precisará configurar o banco de dados localmente dentro do Docker.
-
-## Fluxo de Fork e Pull Request (PR)
-
-Para realizar este teste, o processo será feito diretamente em um repositório público no GitHub. O fluxo a ser seguido é o seguinte:
-
-1. **Fork do Repositório:**
-
-   - Acesse o repositório público do teste (será fornecido o link).
-   - Faça um **fork** do repositório para sua conta do GitHub. Isso cria uma cópia do repositório em seu perfil, onde você poderá trabalhar nas modificações.
-
-2.**Clone o Repositório para seu Ambiente Local:**
-
-- Após fazer o fork, **clone o repositório** para o seu ambiente de desenvolvimento local usando o comando:
+### 2 — Instale as dependências
 
 ```bash
-     git clone https://github.com/seu-usuario/mbras-jobify-challenge.git
- ```
+npm install
+```
 
-3.**Desenvolvimento:**
+### 3 — Variáveis de ambiente
 
-- Siga as instruções do repositório (caso existam) ou desenvolva a solução conforme os requisitos descritos.
-- Faça commits frequentes no seu repositório para garantir que o progresso está sendo salvo.
+Crie um arquivo `.env.local` na raiz com as variáveis mínimas:
 
-4.**Criação do Pull Request (PR):**
+```
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 
-- Quando terminar o desenvolvimento, faça o push das alterações para o seu repositório remoto.
-- Abra um **Pull Request (PR)** no repositório original. No PR, descreva as funcionalidades implementadas e qualquer detalhe relevante.
-- Nosso time irá revisar o PR, focando nas soluções e habilidades que você utilizou para resolver os desafios.
+# Supabase (Cloud recomendado)
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-5.**Feedback:**
--Após a análise, você receberá feedback sobre a entrega, baseado nas boas práticas e no uso das tecnologias recomendadas.
+### 4 — Configurar `next/image` (domínios externos)
 
-## Importante
+Se o projeto carregar logos externos (ex.: `remotive.com`), adicione os domínios em `next.config.js`:
 
-**Se você achar que não tem tempo suficiente, não se preocupe com os desafios opcionais.** Foque na entrega do que for mais importante, e não se importe se não conseguir implementar tudo. A avaliação será baseada **nas habilidades e soluções que você utilizou** para criar a funcionalidade que conseguiu implementar.
+```js
+module.exports = {
+  images: {
+    domains: ['remotive.com'],
+  },
+};
+```
 
-## Critérios de Avaliação
+### 5 — Rodar o projeto
 
-✅ Estrutura e boas práticas de código  
-✅ Integração com API e manipulação de dados  
-✅ Conhecimento em Next.js & React (Rotas, Hooks, etc.)  
-✅ **Cuidado com o design e UI do aplicativo** (Uso adequado de ShadCN e Tailwind, layout organizado)  
-✅ Responsividade  
-✅ (Bônus) Integração com banco de dados e operações CRUD  
-✅ (Desafio Adicional) Uso de Docker Compose para criar e gerenciar o site, a API e o banco de dados local
+```bash
+npm run dev
+# abra http://localhost:3000
+```
+
+---
+
+## 🔧 Banco de Dados (Supabase)
+
+É **necessário criar um projeto no [Supabase](https://supabase.com/)** para rodar o app.  
+Dentro dele, configure as tabelas e policies abaixo:
+
+### Criação das tabelas
+
+```sql
+-- Tabela de jobs
+create table if not exists jobs (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz default now(),
+  company_name text not null,
+  title text not null,
+  category text not null,
+  job_id int4 not null
+);
+
+-- Tabela de favoritos
+create table if not exists favorites (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz default now(),
+  user_id uuid references auth.users(id) on delete cascade,
+  job_id uuid references jobs(id) on delete cascade
+);
+```
+
+### Policies (RLS)
+
+Ative o **Row Level Security (RLS)** nas tabelas e adicione estas policies:
+
+```sql
+-- Para tabela jobs (somente leitura)
+alter table jobs enable row level security;
+
+create policy "Allow read access to jobs"
+  on jobs
+  for select
+  using (true);
+
+-- Para tabela favorites (cada user só pode ver/editar seus favoritos)
+alter table favorites enable row level security;
+
+create policy "Users can view their own favorites"
+  on favorites
+  for select
+  using (auth.uid() = user_id);
+
+create policy "Users can insert their own favorites"
+  on favorites
+  for insert
+  with check (auth.uid() = user_id);
+
+create policy "Users can delete their own favorites"
+  on favorites
+  for delete
+  using (auth.uid() = user_id);
+```
+
+---
+
+## 📦 Comandos úteis
+
+```bash
+npm run dev        # dev server
+npm run build      # build para produção
+npm run start      # start após build
+```
+
+```
+src/
+  app/
+    jobs/            # pages (list, show)
+    api/jobs/route.ts # wrapper para Remotive
+  components/
+    custom/          # JobCard, InputSearch, LabelButton, etc
+  lib/
+    supabase/        # clients (server / client)
+  styles/
+next.config.js
+```
