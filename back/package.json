@@ -1,0 +1,25 @@
+{
+  "name": "mbras-jobify-back",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Ale B. C.",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file .env src/server.ts",
+    "start": "tsx --env-file .env src/server.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.52.1",
+    "cors": "^2.8.5",
+    "drizzle-orm": "^0.44.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.4",
+    "tsx": "^4.20.3"
+  }
+}

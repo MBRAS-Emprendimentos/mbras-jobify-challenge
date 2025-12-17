@@ -1,0 +1,57 @@
+# Variables
+@baseUrl = http://localhost:4000
+@access_token = {{login.response.body.$.session.access_token}}
+@refresh_token = {{login.response.body.$.session.refresh_token}}
+
+###
+# Check server status (online / offline)
+GET {{baseUrl}}
+
+###
+# List jobs per page
+GET {{baseUrl}}/api/v1/jobs?page=1
+
+###
+# Sign up new user
+POST {{baseUrl}}/api/v1/sign-up
+Content-Type: application/json
+
+{
+  "email": "alessandro@gmail.com",
+  "password": "12345678",
+  "username": "alebc"
+}
+
+###
+# Login with email and password
+# @name login
+POST {{baseUrl}}/api/v1/login
+Content-Type: application/json
+
+{
+  "email": "alessandro@gmail.com",
+  "password": "12345678"
+}
+
+###
+# Logout
+POST {{baseUrl}}/api/v1/logout
+Authorization: Bearer {{access_token}}
+X-Refresh-Token: {{refresh_token}}
+
+###
+# Get the logged user personal data (username, array of favorites)
+GET {{baseUrl}}/api/v1/me
+Authorization: Bearer {{access_token}}
+X-Refresh-Token: {{refresh_token}}
+
+###
+# Save a job as a favorite for this user. If already saved, delete from db
+POST {{baseUrl}}/api/v1/favorite
+Authorization: Bearer {{access_token}}
+X-Refresh-Token: {{refresh_token}}
+Content-Type: application/json
+
+{
+  "jobId": "1234"
+}
